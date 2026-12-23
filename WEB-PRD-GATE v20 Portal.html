@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEB-PRD-GATE v20 — Portal Dokumentasi & Unduhan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #faf7f2;
+      --bg-surface: #ffffff;
+      --text-ink: #1b2220;
+      --text-muted: #56635f;
+      --accent-pine: #1f4e46;
+      --accent-clay: #c86d51;
+      --border-soft: #e6dfd5;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+    }
+    .font-serif-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    .stage-pill.is-active {
+      background-color: var(--accent-pine);
+      color: #ffffff;
+      border-color: var(--accent-pine);
+      box-shadow: 0 10px 22px -12px rgba(31, 78, 70, 0.65);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#1f4e46] selection:text-white">
+  <!-- Progress bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 bg-[#e6dfd5] z-50">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-[#1f4e46] to-[#c86d51] transition-all duration-150"></div>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-[#1b2220]/40 backdrop-blur-xs hidden lg:hidden"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar-nav" class="fixed top-3 left-0 bottom-3 z-50 w-72 -translate-x-full lg:translate-x-0 transition-transform duration-200 px-4">
+    <div class="h-full flex flex-col justify-between rounded-3xl border border-[#e6dfd5] bg-white/95 backdrop-blur p-5 shadow-sm overflow-y-auto">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between gap-3">
+          <a href="#top" class="flex items-center gap-3">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1f4e46] text-white font-semibold text-sm">v20</span>
+            <div>
+              <p class="text-sm font-semibold tracking-tight text-[#1b2220]">WEB-PRD-GATE</p>
+              <p class="text-[11px] text-[#56635f]">MIT · Governance</p>
+            </div>
+          </a>
+          <button id="close-sidebar" type="button" aria-label="Tutup sidebar" class="lg:hidden rounded-xl border border-[#e6dfd5] px-2.5 py-1.5 text-xs font-semibold text-[#56635f] hover:text-[#1b2220]">
+            ✕
+          </button>
+        </div>
+
+        <nav class="space-y-1 text-sm font-medium">
+          <a href="#top" class="sidebar-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[#56635f] hover:bg-[#faf7f2] hover:text-[#1f4e46] transition-colors">
+            <span>Ringkasan &amp; Gate</span>
+            <span class="text-[11px] text-[#56635f]">01</span>
+          </a>
+          <a href="#masalah-solusi" class="sidebar-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[#56635f] hover:bg-[#faf7f2] hover:text-[#1f4e46] transition-colors">
+            <span>Masalah &amp; Solusi</span>
+            <span class="text-[11px] text-[#56635f]">02</span>
+          </a>
+          <a href="#profil" class="sidebar-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[#56635f] hover:bg-[#faf7f2] hover:text-[#1f4e46] transition-colors">
+            <span>Barat vs Non-Barat</span>
+            <span class="text-[11px] text-[#56635f]">03</span>
+          </a>
+          <a href="#tahapan" class="sidebar-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[#56635f] hover:bg-[#faf7f2] hover:text-[#1f4e46] transition-colors">
+            <span>12 Tahapan Interaktif</span>
+            <span class="text-[11px] text-[#56635f]">04</span>
+          </a>
+          <a href="#unduhan" class="sidebar-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[#56635f] hover:bg-[#faf7f2] hover:text-[#1f4e46] transition-colors">
+            <span>Unduh Paket v20</span>
+            <span class="text-[11px] text-[#56635f]">05</span>
+          </a>
+          <a href="#arsip" class="sidebar-link flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[#56635f] hover:bg-[#faf7f2] hover:text-[#1f4e46] transition-colors">
+            <span>Arsip v1 – v20</span>
+            <span class="text-[11px] text-[#56635f]">06</span>
+          </a>
+        </nav>
+
+        <div class="rounded-2xl bg-[#faf7f2] border border-[#e6dfd5] p-3.5 space-y-1.5">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#56635f]">Status Sesi</p>
+          <p id="sidebar-gate-status" class="text-xs font-semibold text-[#c86d51]">TERKUNCI · Menunggu PRD</p>
+          <p class="text-[11px] text-[#56635f]">Perintah: <code class="text-[#1b2220]">Aktifkan v20</code></p>
+        </div>
+
+        <div class="rounded-2xl border border-[#e6dfd5] bg-white p-3.5 space-y-1">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-[#56635f]">Kredit</p>
+          <p class="text-xs font-semibold text-[#1f4e46]">By biyzzyai</p>
+          <p class="text-[11px] text-[#56635f]">support by intelicodex and avira</p>
+        </div>
+      </div>
+
+      <a href="#unduhan" class="mt-6 block w-full rounded-xl bg-[#1f4e46] text-center text-white px-4 py-2.5 text-xs font-semibold hover:bg-[#163832] transition-colors">
+        Unduh Dokumentasi v20
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Shell Offset for Sidebar on Desktop -->
+  <div class="lg:pl-72">
+    <!-- Header -->
+    <header class="sticky top-1 z-30 mx-auto max-w-6xl px-4 sm:px-6 pt-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e6dfd5] bg-[#ffffff]/95 backdrop-blur px-4 sm:px-6 py-3 shadow-sm">
+        <div class="flex items-center gap-3">
+          <button id="open-sidebar" type="button" aria-label="Buka sidebar" class="lg:hidden rounded-xl border border-[#e6dfd5] bg-[#faf7f2] px-3 py-2 text-xs font-semibold text-[#1b2220] hover:border-[#1f4e46]">
+            ☰ Menu
+          </button>
+          <a href="#top" class="flex items-center gap-3">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#1f4e46] text-white font-semibold text-sm">v20</span>
+            <div>
+              <p class="text-sm font-semibold tracking-tight text-[#1b2220]">WEB-PRD-GATE</p>
+              <p class="text-[11px] text-[#56635f]">By biyzzyai · support by intelicodex and avira</p>
+            </div>
+          </a>
+        </div>
+        <nav class="hidden sm:flex flex-wrap items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium text-[#56635f]">
+          <a href="#masalah-solusi" class="hover:text-[#1f4e46] transition-colors px-2 py-1 rounded-lg">Masalah &amp; Solusi</a>
+          <a href="#tahapan" class="hover:text-[#1f4e46] transition-colors px-2 py-1 rounded-lg">12 Tahap</a>
+          <a href="#profil" class="hover:text-[#1f4e46] transition-colors px-2 py-1 rounded-lg">Barat vs Non-Barat</a>
+          <a href="#api-cli" class="hover:text-[#1f4e46] transition-colors px-2 py-1 rounded-lg">CLI &amp; API</a>
+          <a href="#arsip" class="hover:text-[#1f4e46] transition-colors px-2 py-1 rounded-lg">Versi v1–v20</a>
+          <a href="#unduhan" class="rounded-xl bg-[#1f4e46] text-white px-3.5 py-2 hover:bg-[#163832] transition-colors">Unduh Paket</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-14 space-y-14">
+      <!-- Hero & Live Gate Simulation -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#e6dfd5] bg-white px-3.5 py-1.5 text-xs font-medium text-[#1f4e46]">
+            <span>WEB-PRD-GATE v20</span>
+            <span>·</span>
+            <span>MIT License</span>
+            <span>·</span>
+            <span>By biyzzyai support by intelicodex and avira</span>
+          </div>
+          <h1 class="font-serif-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-[#1b2220] leading-tight">
+            Bikin Website Pakai AI Tanpa Drama &amp; Berantakan.
+          </h1>
+          <p class="text-sm sm:text-base text-[#56635f] leading-relaxed">
+            Dirancang khusus untuk teman-teman yang belum bisa coding tapi ingin membangun website dengan AI—mulai dari landing page ringan hingga sistem kompleks—dengan gerbang persetujuan PRD yang jelas sebelum kode ditulis.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#unduhan" class="rounded-xl bg-[#1f4e46] text-white px-5 py-3 text-sm font-semibold hover:bg-[#163832] transition-colors">
+              Unduh Paket v20
+            </a>
+            <a href="#arsip" class="rounded-xl border border-[#e6dfd5] bg-white text-[#1b2220] px-5 py-3 text-sm font-semibold hover:border-[#1f4e46] transition-colors">
+              Pilih Versi v1–v20
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="float-slow rounded-3xl border border-[#e6dfd5] bg-white p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#56635f]">Simulasi Gate v20</p>
+              <span id="gate-badge" class="rounded-full bg-[#fdf0ec] text-[#c86d51] px-3 py-1 text-xs font-semibold">
+                TERKUNCI · Menunggu PRD
+              </span>
+            </div>
+            <p id="gate-desc" class="text-sm text-[#56635f] leading-relaxed">
+              Saat ini AI ditahan agar tidak langsung membongkar-pasang kode. Setujui ringkasan PRD singkat di bawah untuk membuka tahap implementasi.
+            </p>
+            <div class="rounded-2xl bg-[#faf7f2] border border-[#e6dfd5] p-3.5 text-xs text-[#1b2220] space-y-1">
+              <p class="font-semibold">Ringkasan PRD Contoh:</p>
+              <p class="text-[#56635f]">Landing page produk + formulir kontak + profil Barat/Non-Barat aktif.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button id="btn-approve" type="button" class="flex-1 rounded-xl bg-[#1f4e46] text-white px-4 py-2.5 text-xs font-semibold hover:bg-[#163832] transition-colors">
+                Setujui PRD (Buka Gate)
+              </button>
+              <button id="btn-lock" type="button" class="rounded-xl border border-[#e6dfd5] bg-[#faf7f2] text-[#1b2220] px-4 py-2.5 text-xs font-semibold hover:border-[#c86d51] transition-colors">
+                Kunci Lagi
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empathy: Problems & Solutions -->
+      <section id="masalah-solusi" class="rounded-3xl border border-[#e6dfd5] bg-white p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="max-w-3xl space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#c86d51]">Empati · Non-Coder + AI</p>
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#1b2220]">
+            Permasalahan Teman-Teman &amp; Solusi dari WEB-PRD-GATE v20
+          </h2>
+          <p class="text-sm text-[#56635f] leading-relaxed">
+            Banyak teman ingin punya website tetapi belum menguasai coding dan hanya mengandalkan AI. Tanpa aturan main, AI sering langsung menulis kode yang berubah-ubah, merusak fitur lama, atau melenceng dari tujuan.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-[#faf7f2] border border-[#e6dfd5] p-5 space-y-2">
+            <p class="text-xs font-semibold text-[#c86d51]">Masalah 1 · Kode Berubah Terus</p>
+            <p class="text-sm text-[#1b2220] font-medium">Sekali minta revisi kecil, bagian lain ikut rusak.</p>
+            <p class="text-xs text-[#56635f] leading-relaxed"><strong>Solusi v20:</strong> Tahap 4 (Explicit Approval Gate) menahan perubahan sampai PRD disetujui.</p>
+          </div>
+          <p class="text-xs font-semibold text-[#c86d51]">Masalah 2 · Bingung Mulai dari Mana</p>
+          <p class="text-sm text-[#1b2220] font-medium">Tidak tahu istilah teknis, arsitektur, atau pengujian.</p>
+          <p class="text-xs text-[#56635f] leading-relaxed"><strong>Solusi v20:</strong> 12 tahapan terstruktur dengan bahasa sederhana dan status jelas.</p>
+        </div>
+        <div class="rounded-2xl bg-[#faf7f2] border border-[#e6dfd5] p-5 space-y-2">
+          <p class="text-xs font-semibold text-[#c86d51]">Masalah 3 · Lupa Riwayat</p>
+          <p class="text-sm text-[#1b2220] font-medium">Sulit melacak perubahan antar chat atau lintas AI.</p>
+          <p class="text-xs text-[#56635f] leading-relaxed"><strong>Solusi v20:</strong> Instruksi portabel, CLI, API Key, serta arsip v1–v20 yang bisa diunduh.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Non-West vs West -->
+    <section id="profil" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="rounded-3xl border border-[#e6dfd5] bg-white p-6 sm:p-7 space-y-3 shadow-sm">
+        <span class="inline-block rounded-full bg-[#eef5f3] text-[#1f4e46] px-3 py-1 text-xs font-semibold">
+          Non-Barat · Ringan &amp; Kecil
+        </span>
+        <h3 class="font-serif-editorial text-2xl font-semibold text-[#1b2220]">Untuk Proyek Kecil</h3>
+        <p class="text-sm text-[#56635f] leading-relaxed">
+          Fokus pada landing page, profil usaha, portofolio, atau MVP ringan. Ringkas, cepat dipahami, dan tetap menjaga batas fitur agar tidak berantakan.
+        </p>
+      </div>
+      <div class="rounded-3xl border border-[#1f4e46]/30 bg-white p-6 sm:p-7 space-y-3 shadow-sm">
+        <span class="inline-block rounded-full bg-[#fdf0ec] text-[#c86d51] px-3 py-1 text-xs font-semibold">
+          Barat · Inklusif &amp; Skala Kompleks
+        </span>
+        <h3 class="font-serif-editorial text-2xl font-semibold text-[#1b2220]">Mencakup Non-Barat + Proyek Berat</h3>
+        <p class="text-sm text-[#56635f] leading-relaxed">
+          Opsional (sangat disarankan) untuk tim global. <strong>Sudah mencakup seluruh fitur Non-Barat</strong> sekaligus mendukung SaaS, multi-tim, kepatuhan ketat, dan arsitektur kompleks.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive 12 Stages -->
+    <section id="tahapan" class="rounded-3xl border border-[#e6dfd5] bg-white p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#1f4e46]">Tata Kelola v20</p>
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#1b2220]">12 Tahapan Interaktif</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="prev-stage" type="button" class="rounded-xl border border-[#e6dfd5] px-3.5 py-2 text-xs font-semibold text-[#1b2220] hover:border-[#1f4e46]">Sebelumnya</button>
+          <button id="next-stage" type="button" class="rounded-xl bg-[#1f4e46] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#163832]">Berikutnya</button>
+        </div>
+      </div>
+      <div id="stage-pills" class="flex flex-wrap gap-2"></div>
+      <div id="stage-detail" class="rounded-2xl bg-[#faf7f2] border border-[#e6dfd5] p-5 space-y-1.5"></div>
+    </section>
+
+    <!-- Install, CLI & API Key Reference -->
+    <section id="api-cli" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="rounded-3xl border border-[#e6dfd5] bg-white p-6 sm:p-7 shadow-sm space-y-4">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#1f4e46]">Cara Pasang</p>
+        <h3 class="font-serif-editorial text-2xl font-semibold text-[#1b2220]">Via Chat atau Tambah Sendiri</h3>
+        <ul class="space-y-2.5 text-sm text-[#56635f] leading-relaxed">
+          <li><strong class="text-[#1b2220]">Via Chat:</strong> Tempel <code class="text-[#1b2220]">WEB-PRD-GATE-v20.md</code> lalu ketik <code class="text-[#1b2220]">Aktifkan v20</code>.</li>
+          <li><strong class="text-[#1b2220]">Tambah Sendiri:</strong> Simpan <code class="text-[#1b2220]">SKILL.md</code> ke folder skill/agent atau repositori proyek.</li>
+          <li><strong class="text-[#1b2220]">Kompatibel v10:</strong> Perintah lama tetap dikenali dan dipetakan ke v20.</li>
+        </ul>
+      </div>
+      <div class="rounded-3xl border border-[#e6dfd5] bg-white p-6 sm:p-7 shadow-sm space-y-4">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#c86d51]">API Key &amp; CLI</p>
+        <h3 class="font-serif-editorial text-2xl font-semibold text-[#1b2220]">Autentikasi &amp; Kontrol Otomatis</h3>
+        <pre class="rounded-2xl bg-[#1b2220] text-[#faf7f2] p-4 text-xs overflow-x-auto leading-relaxed">Authorization: Bearer prdgate_live_v20_9f8a7b6c5d4e
+prdgate auth login --profile west --strict
+prdgate gate status --project landing-ai</pre>
+        <p class="text-xs text-[#56635f]">Gunakan scope <code class="text-[#1b2220]">prd:read</code>, <code class="text-[#1b2220]">gate:approve</code>, dan <code class="text-[#1b2220]">keys:rotate</code> sesuai kebutuhan tim.</p>
+      </div>
+    </section>
+
+    <!-- Downloads & Install -->
+    <section id="unduhan" class="rounded-3xl border border-[#e6dfd5] bg-white p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#1f4e46]">Paket Siap Pakai</p>
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#1b2220]">Unduh Dokumentasi &amp; Konfigurasi</h2>
+        </div>
+        <p class="text-xs text-[#56635f]">Bisa dipasang via chat langsung atau ditambah manual ke repo / skill.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button type="button" data-dl="v20" class="dl-btn text-left rounded-2xl border border-[#e6dfd5] bg-[#faf7f2] hover:border-[#1f4e46] p-4 transition-all">
+          <p class="text-xs font-semibold text-[#1f4e46]">MARKDOWN</p>
+          <p class="text-sm font-semibold text-[#1b2220] mt-1">WEB-PRD-GATE-v20.md</p>
+          <p class="text-xs text-[#56635f] mt-1">Spesifikasi lengkap, CLI, API &amp; MIT.</p>
+        </button>
+        <button type="button" data-dl="skill" class="dl-btn text-left rounded-2xl border border-[#e6dfd5] bg-[#faf7f2] hover:border-[#1f4e46] p-4 transition-all">
+          <p class="text-xs font-semibold text-[#1f4e46]">AGENT SKILL</p>
+          <p class="text-sm font-semibold text-[#1b2220] mt-1">SKILL.md</p>
+          <p class="text-xs text-[#56635f] mt-1">Instruksi pasang untuk agent &amp; IDE.</p>
+        </button>
+        <button type="button" data-dl="openapi" class="dl-btn text-left rounded-2xl border border-[#e6dfd5] bg-[#faf7f2] hover:border-[#1f4e46] p-4 transition-all">
+          <p class="text-xs font-semibold text-[#1f4e46]">API SPEC</p>
+          <p class="text-sm font-semibold text-[#1b2220] mt-1">openapi-v20.yaml</p>
+          <p class="text-xs text-[#56635f] mt-1">Kontrak endpoint &amp; API Key v20.</p>
+        </button>
+        <button type="button" data-dl="license" class="dl-btn text-left rounded-2xl border border-[#e6dfd5] bg-[#faf7f2] hover:border-[#1f4e46] p-4 transition-all">
+          <p class="text-xs font-semibold text-[#1f4e46]">LISENSI</p>
+          <p class="text-sm font-semibold text-[#1b2220] mt-1">LICENSE-MIT.txt</p>
+          <p class="text-xs text-[#56635f] mt-1">Lisensi terbuka MIT.</p>
+        </button>
+      </div>
+      <p id="dl-toast" class="hidden rounded-xl bg-[#eef5f3] text-[#1f4e46] px-4 py-2.5 text-xs font-semibold"></p>
+    </section>
+
+    <!-- Version Archive v1 - v20 -->
+    <section id="arsip" class="rounded-3xl border border-[#e6dfd5] bg-white p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#1f4e46]">Arsip Riwayat</p>
+          <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#1b2220]">Unduh Versi v1 sampai v20</h2>
+        </div>
+        <input id="version-filter" type="search" placeholder="Cari versi, misal: v7 atau v20..." class="w-full sm:w-64 rounded-xl border border-[#e6dfd5] bg-[#faf7f2] px-3.5 py-2 text-xs text-[#1b2220] focus:outline-none focus:border-[#1f4e46]" />
+      </div>
+      <div id="version-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+    </section>
+
+    <footer class="mx-auto max-w-6xl px-4 sm:px-6 pb-10 text-xs text-[#56635f] flex flex-wrap items-center justify-between gap-2">
+      <span>WEB-PRD-GATE v20 · MIT License · By biyzzyai support by intelicodex and avira</span>
+      <span>Perintah cepat via chat: <code class="text-[#1b2220]">Aktifkan v20</code> · <code class="text-[#1b2220]">Audit v20</code> · <code class="text-[#1b2220]">Ekspor v20</code></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Sidebar drawer controls (mobile) + active link highlight
+      const sidebar = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('open-sidebar');
+      const closeBtn = document.getElementById('close-sidebar');
+
+      function openSidebar() {
+        sidebar?.classList.remove('-translate-x-full');
+        backdrop?.classList.remove('hidden');
+      }
+      function closeSidebar() {
+        sidebar?.classList.add('-translate-x-full');
+        backdrop?.classList.add('hidden');
+      }
+      openBtn?.addEventListener('click', openSidebar);
+      closeBtn?.addEventListener('click', closeSidebar);
+      backdrop?.addEventListener('click', closeSidebar);
+      document.querySelectorAll('.sidebar-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 1024) closeSidebar();
+        });
+      });
+
+      const stages = [
+        'Discovery & Requirement Gathering (maks. 5 intake)',
+        'Product Brief',
+        'PRD Documentation',
+        'Explicit Approval Gate',
+        'UI/UX Design & Prototyping',
+        'Technical Architecture & Database Planning',
+        'Development & Implementation',
+        'QA, Security & Accessibility Testing',
+        'Release Readiness & Sign-Off',
+        'Deployment & Documentation',
+        'Observability & Incident Response',
+        'Maintenance & Continuous Improvement'
+      ];
+
+      let activeStage = 0;
+      const pillsEl = document.getElementById('stage-pills');
+      const detailEl = document.getElementById('stage-detail');
+
+      function renderStages() {
+        if (!pillsEl || !detailEl) return;
+        pillsEl.innerHTML = '';
+        stages.forEach((label, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = `Tahap ${idx + 1}`;
+          btn.className = `stage-pill rounded-xl border border-[#e6dfd5] px-3 py-1.5 text-xs font-semibold transition-all ${idx === activeStage ? 'is-active' : 'bg-[#faf7f2] text-[#1b2220] hover:border-[#1f4e46]'}`;
+          btn.addEventListener('click', () => {
+            activeStage = idx;
+            renderStages();
+          });
+          pillsEl.appendChild(btn);
+        });
+        detailEl.innerHTML = `<p class="text-xs font-semibold text-[#1f4e46]">TAHAP ${activeStage + 1} DARI 12</p><p class="text-base font-semibold text-[#1b2220]">${stages[activeStage]}</p>`;
+      }
+
+      document.getElementById('prev-stage')?.addEventListener('click', () => {
+        activeStage = (activeStage - 1 + stages.length) % stages.length;
+        renderStages();
+      });
+      document.getElementById('next-stage')?.addEventListener('click', () => {
+        activeStage = (activeStage + 1) % stages.length;
+        renderStages();
+      });
+      renderStages();
+
+      // Gate simulator
+      const gateBadge = document.getElementById('gate-badge');
+      const gateDesc = document.getElementById('gate-desc');
+      const sidebarGateStatus = document.getElementById('sidebar-gate-status');
+      document.getElementById('btn-approve')?.addEventListener('click', () => {
+        if (gateBadge) {
+          gateBadge.textContent = 'TERBUKA · PRD Disetujui';
+          gateBadge.className = 'rounded-full bg-[#eef5f3] text-[#1f4e46] px-3 py-1 text-xs font-semibold';
+        }
+        if (sidebarGateStatus) {
+          sidebarGateStatus.textContent = 'TERBUKA · PRD Disetujui';
+          sidebarGateStatus.className = 'text-xs font-semibold text-[#1f4e46]';
+        }
+        if (gateDesc) {
+          gateDesc.textContent = 'Persetujuan tercatat. AI kini boleh melanjutkan ke arsitektur dan implementasi sesuai batas PRD.';
+        }
+      });
+      document.getElementById('btn-lock')?.addEventListener('click', () => {
+        if (gateBadge) {
+          gateBadge.textContent = 'TERKUNCI · Menunggu PRD';
+          gateBadge.className = 'rounded-full bg-[#fdf0ec] text-[#c86d51] px-3 py-1 text-xs font-semibold';
+        }
+        if (sidebarGateStatus) {
+          sidebarGateStatus.textContent = 'TERKUNCI · Menunggu PRD';
+          sidebarGateStatus.className = 'text-xs font-semibold text-[#c86d51]';
+        }
+        if (gateDesc) {
+          gateDesc.textContent = 'Saat ini AI ditahan agar tidak langsung membongkar-pasang kode. Setujui ringkasan PRD singkat di bawah untuk membuka tahap implementasi.';
+        }
+      });
+
+      // File download helper
+      const toastEl = document.getElementById('dl-toast');
+      function triggerDownload(filename, content) {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        if (toastEl) {
+          toastEl.textContent = `Mengunduh ${filename}...`;
+          toastEl.classList.remove('hidden');
+        }
+      }
+
+      const templates = {
+        v20: ['# WEB-PRD-GATE v20', 'License: MIT', 'Stages: 12', 'Profiles: Non-West (small) & West (inclusive + complex)', 'CLI: prdgate status --strict'].join('\n'),
+        skill: ['---', 'name: web-prd-gate', 'version: 20', 'license: MIT', '---', 'Enforce 12-stage governance gate before coding.'].join('\n'),
+        openapi: ['openapi: 3.0.3', 'info:', '  title: WEB-PRD-GATE v20 API', '  version: 20.0.0'].join('\n'),
+        license: ['MIT License', '', 'Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files.'].join('\n')
+      };
+
+      document.querySelectorAll('.dl-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-dl');
+          const map = {
+            v20: 'WEB-PRD-GATE-v20.md',
+            skill: 'SKILL.md',
+            openapi: 'openapi-v20.yaml',
+            license: 'LICENSE-MIT.txt'
+          };
+          if (key && map[key]) triggerDownload(map[key], templates[key]);
+        });
+      });
+
+      // Version archive v1 - v20
+      const versionGrid = document.getElementById('version-grid');
+      const filterInput = document.getElementById('version-filter');
+
+      function renderVersions(filterText = '') {
+        if (!versionGrid) return;
+        const q = filterText.trim().toLowerCase();
+        versionGrid.innerHTML = '';
+        for (let v = 1; v <= 20; v++) {
+          const label = `v${v}`;
+          if (q && !label.includes(q) && !`web-prd-gate-${label}`.includes(q)) continue;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'rounded-2xl border border-[#e6dfd5] bg-[#faf7f2] hover:border-[#1f4e46] hover:bg-white p-3.5 text-left transition-all';
+          card.innerHTML = `<p class="text-sm font-semibold text-[#1b2220]">WEB-PRD-GATE ${label}</p><p class="text-[11px] text-[#56635f] mt-0.5">Klik untuk unduh .md</p>`;
+          card.addEventListener('click', () => {
+            triggerDownload(
+              `WEB-PRD-GATE-${label}.md`,
+              `# WEB-PRD-GATE ${label}\nLicense: MIT\nArchive export from v20 portal.`
+            );
+          });
+          versionGrid.appendChild(card);
+        }
+      }
+
+      filterInput?.addEventListener('input', (e) => renderVersions(e.target.value));
+      renderVersions();
+
+      // Scroll progress
+      const bar = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        if (!bar) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
